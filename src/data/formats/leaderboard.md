@@ -5,9 +5,11 @@ height: 90
 category: Display
 aliases: []
 placement: Top of page, above or between content
+placementSlot: top
 maxInitialLoadKB: 150 # IAB New Ad Portfolio: 150 kB initial, 300 kB subload
 maxAnimationSeconds: 15 # IAB: no animation or looping beyond 15 seconds
 retina: true
+example: leaderboard
 checklist:
   - clickTag set and tested
   - Logo and call to action readable at 90px height

@@ -1,0 +1,73 @@
+<!--
+White Castle Phase 3 - Ever Crave
+Adrian Velazquez
+Creative Developer
+2024
+Email: adrian.velazquez@merkleyandpartners.com
+------------------
+For: White Castle
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- meta tags
+    ================================================= --> 
+    <meta charset="UTF-8" lang="en" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="ad.size" content="width=300,height=600" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <!-- css
+    ================================================= --> 
+    <style>body {margin: 0;}</style>
+
+    <!-- javascript
+    ================================================= --> 
+    <script src="https://s0.2mdn.net/ads/studio/Enabler.js"></script>
+    <script type="text/javascript">var clickTag = "https://www.google.com";</script>
+    <script src="https://s0.2mdn.net/ads/studio/cached_libs/tweenmax_1.20.0_d360d9a082ccc13b1a1a9b153f86b378_min.js"></script>
+    <script src="machine.min.js"></script>
+    <script src="main.js"></script>
+    <script> "use strict"; // polite load
+
+      /* initialize enabler
+      ================================================= */
+          if (Enabler.isInitialized()) {
+            init();
+          } else {
+            Enabler.addEventListener(studio.events.StudioEvent.INIT, init);
+          };
+
+      /* run when enabler is ready and page is loaded
+      ================================================= */
+          function init() {
+            if (Enabler.isPageLoaded()) {
+              enable_handlers();
+            } else {
+              Enabler.addEventListener(studio.events.StudioEvent.PAGE_LOADED, enable_handlers);
+            }
+          };
+
+      /* setup hit (clickable) element with DC Enabler
+      ================================================= */
+          function enable_handlers() {
+            // exit element
+            var hit = document.getElementById("hit");
+            // init the handlers
+            hit.addEventListener("click", function() {
+              Enabler.exit("Background Exit");
+              // open new window on hit click
+              window.open(window.clickTag);
+            });
+          };
+
+    </script>
+    <!-- Banner Title -->
+    <title>White Castle Phase 3 - Ever Crave | 300x600</title>
+  </head>
+  <!-- all elements are dynamically created using javascript generated in the main.js file. do not insert any html inside of the body tags.
+  ========================================================================================================================================= -->
+  <!-- ========== banner ========== -->
+  <body onload="machine.main();"></body>
+  <!-- ========== banner ========== -->
+</html>

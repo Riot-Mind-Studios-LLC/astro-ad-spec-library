@@ -1,0 +1,81 @@
+---
+// =============================================================================
+// LIVEBANNER.ASTRO — the real banner, in an iframe at its real size, with a replay button
+// =============================================================================
+// Loads public/examples/<example>/index.html. The folder name comes from the entry's "example" field.
+// loading="lazy" = the browser only loads the banner when it's about to scroll into view.
+// Replay reloads the page inside the iframe, so the GSAP timeline starts from frame one.
+
+import type { CollectionEntry } from "astro:content";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  format: CollectionEntry<"formats">;
+}
+
+const { format } = Astro.props;
+const { name, width, height, example } = format.data;
+
+// Path to the banner's index.html, with the site's base path added
+const bannerUrl = withBase(`/examples/${example}/index.html`);
+// One string, so the spaces around × can't be stripped when the HTML is compressed
+const sizeLabel = `${width} × ${height}`;
+// Banners wider than a phone screen scroll sideways; show a hint for those on small screens
+const isWiderThanPhone = width > 340;
+---
+
+{/* data-live-banner = the hook the replay script uses to find this banner's iframe */}
+<div data-live-banner>
+  {/* PANEL — Cool White background; overflow-x-auto lets wide banners scroll sideways on phones */}
+  <div class="overflow-x-auto rounded-lg bg-cool-white p-4 md:p-8">
+    {/* w-max = wrapper is exactly as wide as the banner, so mx-auto can center it */}
+    <div class="mx-auto w-max">
+      {/* width/height attributes = the banner's real size, in pixels */}
+      <iframe
+        src={bannerUrl}
+        width={width}
+        height={height}
+        loading="lazy"
+        title={`${name} live example`}
+        class="block border-0 bg-white"
+      ></iframe>
+    </div>
+  </div>
+
+  {/* CONTROLS — size label on the left, replay on the right */}
+  <div class="mt-3 flex items-center justify-between gap-4">
+    <p class="mb-0 text-sm">
+      {`Live example at real size: `}
+      <span class="font-mono">{sizeLabel}</span>
+    </p>
+    {/* type="button" = a plain button, not a form submit */}
+    <button type="button" data-replay-button>
+      ↻ Replay
+    </button>
+  </div>
+
+  {/* Phone-only hint for banners wider than the screen */}
+  {isWiderThanPhone && (
+    <p class="mt-2 mb-0 text-sm md:hidden">
+      Scroll sideways to see the full banner.
+    </p>
+  )}
+</div>
+
+<script>
+  // REPLAY — find every replay button on the page and wire it to its own banner
+  const replayButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-replay-button]",
+  );
+
+  replayButtons.forEach((replayButton) => {
+    replayButton.addEventListener("click", () => {
+      // Walk up to this banner's wrapper, then down to its iframe
+      const bannerFrame = replayButton
+        .closest("[data-live-banner]")
+        ?.querySelector("iframe");
+      // Reload the page inside the iframe: the banner restarts from frame one
+      bannerFrame?.contentWindow?.location.reload();
+    });
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+// =============================================================================
+// WIREBANNER.ASTRO — the highlighted ad slot inside the placement wireframe
+// =============================================================================
+// widthPercent = the banner's share of the column it sits in (worked out by PlacementWireframe).
+// aspect-ratio keeps the real shape (300 × 250, 728 × 90…) at any screen size.
+
+interface Props {
+  width: number;
+  height: number;
+  widthPercent: number;
+}
+
+const { width, height, widthPercent } = Astro.props;
+// One string, so the spaces around × can't be stripped when the HTML is compressed
+const sizeLabel = `${width} × ${height}`;
+// Inline style: the numbers come from the data, so they can't be fixed Tailwind classes
+const slotStyle = `width: ${widthPercent}%; aspect-ratio: ${width} / ${height};`;
+---
+
+{/* Police Blue slot with the size in Geist Mono; mx-auto centers it in its column */}
+<div
+  style={slotStyle}
+  class="mx-auto flex shrink-0 items-center justify-center rounded-sm bg-police-blue font-mono text-[10px] text-white md:text-xs"
+>
+  {sizeLabel}
+</div>

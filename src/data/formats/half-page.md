@@ -5,9 +5,11 @@ height: 600
 category: Display
 aliases: ["Large Rectangle"] # IAB's name for 300x600 in the New Ad Portfolio
 placement: Sidebar
+placementSlot: sidebar
 maxInitialLoadKB: 200 # IAB New Ad Portfolio: 200 kB initial, 400 kB subload
 maxAnimationSeconds: 15 # IAB: no animation or looping beyond 15 seconds
 retina: true
+example: half-page
 checklist:
   - clickTag set and tested
   - Key message visible in the top half

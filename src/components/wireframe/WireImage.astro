@@ -1,0 +1,41 @@
+---
+// =============================================================================
+// WIREIMAGE.ASTRO — gray box with an X: the standard wireframe "image goes here" mark
+// =============================================================================
+// The parent sets the size through class (e.g. "aspect-video w-full").
+
+interface Props {
+  class?: string;
+}
+
+// "class" is a reserved word in JavaScript, so rename it to className on the way in
+const { class: className } = Astro.props;
+---
+
+{/* class:list merges the base classes with whatever size classes the parent passes */}
+<div class:list={["relative rounded-sm bg-slate-100", className]}>
+  {/* The X: two lines corner to corner. preserveAspectRatio="none" stretches it to any box shape; */}
+  {/* vector-effect keeps the lines 1px thin even when stretched */}
+  <svg
+    class="absolute inset-0 h-full w-full text-slate-300"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+  >
+    <line
+      x1="0"
+      y1="0"
+      x2="100"
+      y2="100"
+      stroke="currentColor"
+      vector-effect="non-scaling-stroke"
+    />
+    <line
+      x1="100"
+      y1="0"
+      x2="0"
+      y2="100"
+      stroke="currentColor"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+</div>

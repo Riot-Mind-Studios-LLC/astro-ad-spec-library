@@ -1,0 +1,85 @@
+---
+// =============================================================================
+// SPECTABLE.ASTRO — the specs for one format, one named row per spec
+// =============================================================================
+// Optional limits (load size, animation length) show "Not specified" when missing.
+
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  format: CollectionEntry<"formats">;
+}
+
+const { format } = Astro.props;
+const {
+  width,
+  height,
+  category,
+  aliases,
+  placement,
+  maxInitialLoadKB,
+  maxAnimationSeconds,
+  retina,
+} = format.data;
+
+// ROW VALUES — build each display string here so the markup stays simple
+// One string per value, so the spaces can't be stripped when the HTML is compressed
+const sizeValue = `${width} × ${height} px`;
+const aliasesValue = aliases.length > 0 ? aliases.join(", ") : "None";
+const initialLoadValue = maxInitialLoadKB
+  ? `${maxInitialLoadKB} KB`
+  : "Not specified";
+const animationValue = maxAnimationSeconds
+  ? `${maxAnimationSeconds} seconds max`
+  : "Not specified";
+const retinaValue = retina ? "Yes — build assets at 2x" : "No";
+---
+
+{/* Two-column table: label on the left, value on the right */}
+{/* Thin Cool White line between rows; numbers use Geist Mono */}
+<table class="w-full border-collapse text-left">
+  <tbody>
+    <tr class="border-b border-cool-white">
+      <th scope="row" class="w-2/5 py-3 pr-4 font-medium">
+        Size
+      </th>
+      <td class="py-3 font-mono">{sizeValue}</td>
+    </tr>
+    <tr class="border-b border-cool-white">
+      <th scope="row" class="py-3 pr-4 font-medium">
+        Category
+      </th>
+      <td class="py-3">{category}</td>
+    </tr>
+    <tr class="border-b border-cool-white">
+      <th scope="row" class="py-3 pr-4 font-medium">
+        Also called
+      </th>
+      <td class="py-3">{aliasesValue}</td>
+    </tr>
+    <tr class="border-b border-cool-white">
+      <th scope="row" class="py-3 pr-4 font-medium">
+        Placement
+      </th>
+      <td class="py-3">{placement}</td>
+    </tr>
+    <tr class="border-b border-cool-white">
+      <th scope="row" class="py-3 pr-4 font-medium">
+        Max initial load
+      </th>
+      <td class="py-3 font-mono">{initialLoadValue}</td>
+    </tr>
+    <tr class="border-b border-cool-white">
+      <th scope="row" class="py-3 pr-4 font-medium">
+        Animation length
+      </th>
+      <td class="py-3 font-mono">{animationValue}</td>
+    </tr>
+    <tr class="border-b border-cool-white">
+      <th scope="row" class="py-3 pr-4 font-medium">
+        Retina
+      </th>
+      <td class="py-3">{retinaValue}</td>
+    </tr>
+  </tbody>
+</table>

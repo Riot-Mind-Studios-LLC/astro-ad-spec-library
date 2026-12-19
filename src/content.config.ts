@@ -28,6 +28,15 @@ const formats = defineCollection({
     aliases: z.array(z.string()).default([]),
     // Where it runs on a page: "In-content, sidebar"
     placement: z.string(),
+    // Where the placement wireframe draws the banner:
+    // top = above the masthead, between-content = inside the main column,
+    // sidebar = right column, mobile-anchor = pinned to the bottom of a phone screen
+    placementSlot: z.enum([
+      "top",
+      "between-content",
+      "sidebar",
+      "mobile-anchor",
+    ]),
     // Optional limits — left out when a format has no published limit
     maxInitialLoadKB: z.number().optional(),
     maxAnimationSeconds: z.number().optional(),

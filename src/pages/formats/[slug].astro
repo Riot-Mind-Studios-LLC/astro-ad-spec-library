@@ -1,0 +1,82 @@
+---
+// =============================================================================
+// /FORMATS/[SLUG] — one page per format, built from the "formats" collection
+// =============================================================================
+// [slug] in the filename = one page per value getStaticPaths returns.
+// Live banner (build step 3) and QA checklist + related formats (step 4) get added here later.
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SpecTable from "@/components/SpecTable.astro";
+import PlacementWireframe from "@/components/PlacementWireframe.astro";
+import LiveBanner from "@/components/LiveBanner.astro";
+import { withBase } from "@/lib/url";
+// getCollection loads all entries; render turns an entry's Markdown body into a component
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+// Runs at build time: one page per format
+// params.slug = the URL part ("medium-rectangle"); props.format = that entry's data
+export const getStaticPaths = async () => {
+  const allFormats = await getCollection("formats");
+  return allFormats.map((format) => ({
+    params: { slug: format.id },
+    props: { format },
+  }));
+};
+
+interface Props {
+  format: CollectionEntry<"formats">;
+}
+
+const { format } = Astro.props;
+const { name, width, height, category, placement } = format.data;
+// Content = the notes written below the frontmatter in the .md file
+const { Content } = await render(format);
+// One string, so the spaces around × can't be stripped when the HTML is compressed
+const sizeLabel = `${width} × ${height}`;
+---
+
+<BaseLayout
+  title={name}
+  description={`${name} (${sizeLabel}) ad specs: ${placement}.`}
+>
+  {/* Back link to the grid */}
+  <a href={withBase("/formats")} class="text-sm">
+    ← All formats
+  </a>
+
+  {/* PAGE HEADER — tag, name, then the size in large mono numerals */}
+  <header class="mt-6 mb-10">
+    <span class="inline-block rounded bg-cool-white px-2 py-0.5 text-xs font-medium">
+      {category}
+    </span>
+    <h1 class="mt-3 mb-2">{name}</h1>
+    <p class="mb-0 font-mono text-5xl md:text-6xl">{sizeLabel}</p>
+  </header>
+
+  {/* LIVE EXAMPLE — only shown when the entry has an example folder */}
+  {format.data.example && (
+    <section class="mb-10">
+      <h2>Live example</h2>
+      <LiveBanner format={format} />
+    </section>
+  )}
+
+  {/* SPECS */}
+  <section class="mb-10">
+    <h2>Specs</h2>
+    <SpecTable format={format} />
+  </section>
+
+  {/* PLACEMENT — where this format sits on a page */}
+  <section class="mb-10">
+    <h2>Where it runs</h2>
+    <PlacementWireframe format={format} />
+  </section>
+
+  {/* NOTES — the Markdown body of the .md file */}
+  <section class="mb-10">
+    <h2>Notes</h2>
+    <Content />
+  </section>
+</BaseLayout>
