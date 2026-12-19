@@ -1,0 +1,65 @@
+---
+// =============================================================================
+// CATEGORYFILTER.ASTRO — filter tabs: All + one tab per category in use
+// =============================================================================
+// Each tab is a plain link (no JavaScript): All → /formats, Display → /category/display.
+// activeTab = "all" on /formats, or the category slug on a category page.
+
+import { getCollection } from "astro:content";
+import { withBase } from "@/lib/url";
+import { getUsedCategories } from "@/lib/categories";
+
+interface Props {
+  activeTab: string;
+}
+
+const { activeTab } = Astro.props;
+const allFormats = await getCollection("formats");
+const usedCategories = getUsedCategories(allFormats);
+
+// TAB STYLES — active tab is solid Police Blue; the others are Cool White and turn blue on hover
+const baseTabClass =
+  "inline-block rounded-full px-4 py-1.5 text-sm font-medium hover:no-underline";
+const activeTabClass = "bg-police-blue text-white";
+const inactiveTabClass =
+  "bg-cool-white text-street-blue hover:bg-police-blue hover:text-white";
+const isAllActive = activeTab === "all";
+---
+
+<nav aria-label="Filter formats by category" class="mb-8">
+  <ul class="flex flex-wrap gap-2">
+    {/* ALL TAB — always first */}
+    <li>
+      {/* aria-current tells screen readers which tab is the current page */}
+      <a
+        href={withBase("/formats")}
+        aria-current={isAllActive ? "page" : undefined}
+        class:list={[
+          baseTabClass,
+          isAllActive ? activeTabClass : inactiveTabClass,
+        ]}
+      >
+        All
+      </a>
+    </li>
+
+    {/* CATEGORY TABS — one per category in use, in categoryList order */}
+    {usedCategories.map((category) => {
+      const isActive = activeTab === category.slug;
+      return (
+        <li>
+          <a
+            href={withBase(`/category/${category.slug}`)}
+            aria-current={isActive ? "page" : undefined}
+            class:list={[
+              baseTabClass,
+              isActive ? activeTabClass : inactiveTabClass,
+            ]}
+          >
+            {category.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

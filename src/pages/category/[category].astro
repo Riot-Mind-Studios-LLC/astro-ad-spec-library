@@ -1,0 +1,65 @@
+---
+// =============================================================================
+// /CATEGORY/[CATEGORY] — the format grid, filtered to one category
+// =============================================================================
+// Only categories with at least one format get a page (see getUsedCategories).
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FormatCard from "@/components/FormatCard.astro";
+import CategoryFilter from "@/components/CategoryFilter.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { getUsedCategories } from "@/lib/categories";
+import { sortFormatsByName } from "@/lib/formats";
+
+// Runs at build time: one page per category in use
+export const getStaticPaths = async () => {
+  const allFormats = await getCollection("formats");
+  const usedCategories = getUsedCategories(allFormats);
+
+  return usedCategories.map((category) => ({
+    params: { category: category.slug },
+    props: {
+      categoryLabel: category.label,
+      categorySlug: category.slug,
+      // Only this category's formats, A→Z
+      categoryFormats: sortFormatsByName(
+        allFormats.filter((format) => format.data.category === category.label),
+      ),
+    },
+  }));
+};
+
+interface Props {
+  categoryLabel: string;
+  categorySlug: string;
+  categoryFormats: CollectionEntry<"formats">[];
+}
+
+const { categoryLabel, categorySlug, categoryFormats } = Astro.props;
+// One string, so the space can't be stripped when the HTML is compressed
+const pageTitle = `${categoryLabel} formats`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={`${categoryLabel} ad formats with specs, live examples, and QA checklists.`}
+>
+  <h1>{pageTitle}</h1>
+  <p>
+    Pick a format to see its specs, a live example at real size, and its QA
+    checklist.
+  </p>
+
+  {/* Tabs, with this category marked active */}
+  <CategoryFilter activeTab={categorySlug} />
+
+  {/* Same grid as /formats */}
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {categoryFormats.map((format) => (
+      <li>
+        <FormatCard format={format} />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

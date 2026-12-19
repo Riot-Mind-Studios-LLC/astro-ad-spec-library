@@ -1,0 +1,87 @@
+---
+// =============================================================================
+// /CHECKLIST — master QA checklist for any HTML5 banner, in five groups
+// =============================================================================
+// Each group is a plain list of strings: edit, add, or remove items freely.
+// Numbering restarts at 01 in each group (Checklist component).
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Checklist from "@/components/Checklist.astro";
+
+// BUILD — does it render correctly everywhere?
+const buildChecks = [
+  "Renders at the exact ad size, with no scrollbars",
+  "1px border visible on white backgrounds",
+  "Fonts load correctly, or text is supplied as images",
+  "Images are sharp on high-density (retina) screens",
+  "No errors in the browser console",
+  "Tested in Chrome, Safari, Firefox, and Edge",
+];
+
+// FILE SIZE — does it stay within the load limits?
+const fileSizeChecks = [
+  "Initial load within the format's limit (see its specs table)",
+  "Polite (sub) load within the publisher's limit",
+  "Images compressed with no visible quality loss",
+  "No unused files in the delivery folder",
+];
+
+// ANIMATION — does it follow timing rules?
+const animationChecks = [
+  "Total animation 15 seconds or less, including loops",
+  "Ends on a clear end frame with logo and call to action",
+  "No rapid flashing or strobing",
+];
+
+// CLICK-THROUGH — does the click work and get tracked?
+const clickThroughChecks = [
+  "clickTag declared as a variable, never a hard-coded URL",
+  "Whole banner is clickable",
+  "Click opens the landing page in a new tab",
+  "Click-through tested in the ad server's preview",
+];
+
+// DELIVERY — is the package ready to hand off?
+const deliveryChecks = [
+  "index.html at the root of the zip",
+  "ad.size meta tag matches the banner size",
+  "Backup static image supplied at the same size",
+  "Files named to the publisher's or ad server's spec",
+];
+---
+
+<BaseLayout
+  title="Master QA checklist"
+  description="A QA checklist for any HTML5 display banner: build, file size, animation, click-through, and delivery."
+>
+  <h1>Master QA checklist</h1>
+  <p>
+    Run every banner through these checks before delivery. Each format page also
+    has its own format-specific checks.
+  </p>
+
+  <section class="mb-10">
+    <h2>Build</h2>
+    <Checklist items={buildChecks} />
+  </section>
+
+  <section class="mb-10">
+    <h2>File size</h2>
+    <Checklist items={fileSizeChecks} />
+  </section>
+
+  <section class="mb-10">
+    <h2>Animation</h2>
+    <Checklist items={animationChecks} />
+  </section>
+
+  <section class="mb-10">
+    <h2>Click-through</h2>
+    <Checklist items={clickThroughChecks} />
+  </section>
+
+  <section class="mb-10">
+    <h2>Delivery</h2>
+    <Checklist items={deliveryChecks} />
+  </section>
+</BaseLayout>

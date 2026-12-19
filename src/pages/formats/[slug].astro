@@ -3,15 +3,16 @@
 // /FORMATS/[SLUG] — one page per format, built from the "formats" collection
 // =============================================================================
 // [slug] in the filename = one page per value getStaticPaths returns.
-// Live banner (build step 3) and QA checklist + related formats (step 4) get added here later.
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SpecTable from "@/components/SpecTable.astro";
 import PlacementWireframe from "@/components/PlacementWireframe.astro";
 import LiveBanner from "@/components/LiveBanner.astro";
+import Checklist from "@/components/Checklist.astro";
+import FormatCard from "@/components/FormatCard.astro";
 import { withBase } from "@/lib/url";
 // getCollection loads all entries; render turns an entry's Markdown body into a component
-import { getCollection, render } from "astro:content";
+import { getCollection, render, getEntries } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 // Runs at build time: one page per format
@@ -32,6 +33,10 @@ const { format } = Astro.props;
 const { name, width, height, category, placement } = format.data;
 // Content = the notes written below the frontmatter in the .md file
 const { Content } = await render(format);
+// QA items for this format (empty list if the .md has none)
+const { checklist } = format.data;
+// Turn the "related" references into full entries, so FormatCard can show them
+const relatedFormats = await getEntries(format.data.related);
 // One string, so the spaces around × can't be stripped when the HTML is compressed
 const sizeLabel = `${width} × ${height}`;
 ---
@@ -74,9 +79,31 @@ const sizeLabel = `${width} × ${height}`;
     <PlacementWireframe format={format} />
   </section>
 
+  {/* QA CHECKLIST — only shown when the entry has items */}
+  {checklist.length > 0 && (
+    <section class="mb-10">
+      <h2>QA checklist</h2>
+      <Checklist items={checklist} />
+    </section>
+  )}
+
   {/* NOTES — the Markdown body of the .md file */}
   <section class="mb-10">
     <h2>Notes</h2>
     <Content />
   </section>
+
+  {/* RELATED FORMATS — same cards and grid as /formats */}
+  {relatedFormats.length > 0 && (
+    <section class="mb-10">
+      <h2>Related formats</h2>
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {relatedFormats.map((relatedFormat) => (
+          <li>
+            <FormatCard format={relatedFormat} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>

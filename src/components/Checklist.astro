@@ -1,0 +1,29 @@
+---
+// =============================================================================
+// CHECKLIST.ASTRO — numbered QA list: 01, 02, 03…
+// =============================================================================
+// Takes a plain list of strings. Used on format pages now and the master checklist page in 4c.
+
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+{/* list-none: the numbers below replace the browser's default 1. 2. 3. */}
+<ol class="list-none p-0">
+  {items.map((checklistItem, itemIndex) => {
+    // Two-digit number: 1 → "01"
+    const itemNumber = String(itemIndex + 1).padStart(2, "0");
+    return (
+      <li class="flex gap-4 border-b border-cool-white py-3">
+        {/* Number in Geist Mono, Police Blue */}
+        <span class="font-mono text-sm leading-relaxed text-police-blue">
+          {itemNumber}
+        </span>
+        <span>{checklistItem}</span>
+      </li>
+    );
+  })}
+</ol>

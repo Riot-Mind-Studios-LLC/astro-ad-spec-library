@@ -1,17 +1,18 @@
 ---
 // =============================================================================
-// /FORMATS — grid of every format, A→Z (filter tabs come in build step 4)
+// /FORMATS — grid of every format, A→Z
 // =============================================================================
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import FormatCard from "@/components/FormatCard.astro";
+import CategoryFilter from "@/components/CategoryFilter.astro";
+import { sortFormatsByName } from "@/lib/formats";
 // getCollection loads every entry in a collection
 import { getCollection } from "astro:content";
 
 // Collection order isn't guaranteed, so sort by name, A→Z
 const allFormats = await getCollection("formats");
-const sortedFormats = allFormats.sort((formatA, formatB) =>
-  formatA.data.name.localeCompare(formatB.data.name),
-);
+// Sort A→Z with the shared helper (same sort the category pages use)
+const sortedFormats = sortFormatsByName(allFormats);
 ---
 
 <BaseLayout
@@ -23,6 +24,9 @@ const sortedFormats = allFormats.sort((formatA, formatB) =>
     Pick a format to see its specs, a live example at real size, and its QA
     checklist.
   </p>
+
+  {/* Filter tabs, with All marked active */}
+  <CategoryFilter activeTab="all" />
 
   {/* Mobile-first grid: 1 column, 2 from sm (640px), 3 from lg (1024px) */}
   <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
