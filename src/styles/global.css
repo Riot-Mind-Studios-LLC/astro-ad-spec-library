@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   THEME — Midnight Pursuit palette
+   =============================================================================
+   Each --color-* variable becomes Tailwind utilities:
+   --color-police-blue → bg-police-blue, text-police-blue, border-police-blue
+   Change a hex value here and it updates everywhere. */
+@theme {
+  --color-street-blue: #0a1f44; /* text, headings, dark sections — 16.25:1 on white */
+  --color-police-blue: #0066ff; /* links, buttons, active tab — 4.83:1 on white only */
+  --color-cool-white: #e6f3ff; /* card and panel surfaces, borders */
+  --color-neon-violet: #8a00ff; /* category tag accent — 5.96:1 on white */
+  --color-siren-red: #ff1744; /* icons and borders only — 3.85:1, too low for small text */
+  /* Fonts — names must match the font-family inside each Fontsource package.
+     Overriding --font-sans / --font-mono changes what font-sans and font-mono use.
+     The fallbacks after the comma show while the font loads (or if it fails). */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+/* =============================================================================
+   BASE — default styles for plain HTML elements, mobile-first
+   ============================================================================= */
+@layer base {
+  body {
+    @apply bg-white text-street-blue font-sans leading-relaxed antialiased;
+  }
+
+  /* Headings: start smaller on mobile, grow at the md breakpoint (768px) */
+  h1 {
+    @apply text-3xl md:text-4xl font-bold mb-4;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl font-semibold mb-3;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-semibold mb-2;
+  }
+
+  p {
+    @apply mb-4;
+  }
+
+  a {
+    @apply text-police-blue hover:underline;
+  }
+
+  img {
+    @apply max-w-full h-auto;
+  }
+
+  /* Police Blue button; hover darkens to Street Blue */
+  button {
+    @apply px-4 py-2 rounded bg-police-blue text-white cursor-pointer hover:bg-street-blue;
+  }
+
+  main {
+    @apply max-w-5xl mx-auto px-4 py-8;
+  }
+
+  /* Thin Cool White line separates the footer from the page */
+  footer {
+    @apply max-w-5xl mx-auto px-4 py-6 text-center text-sm border-t border-cool-white;
+  }
+}
