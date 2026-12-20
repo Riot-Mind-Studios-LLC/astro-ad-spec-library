@@ -9,6 +9,7 @@
 import type { CollectionEntry } from "astro:content";
 // withBase adds /astro-ad-spec-library to the link
 import { withBase } from "@/lib/url";
+import CategoryTag from "@/components/CategoryTag.astro";
 
 interface Props {
   format: CollectionEntry<"formats">;
@@ -29,16 +30,24 @@ const sizeLabel = `${width} × ${height}`;
   href={formatUrl}
   class="group block rounded-lg border border-cool-white p-5 text-street-blue transition-colors hover:border-police-blue hover:no-underline"
 >
-  {/* Category tag — neutral for now; category colors come with categories.ts in build step 4 */}
-  <span class="inline-block rounded bg-cool-white px-2 py-0.5 text-xs font-medium">
-    {category}
-  </span>
+  {/* Category tag — colors come from categoryList in src/lib/categories.ts */}
+  <CategoryTag category={category} />
 
   {/* Name turns Police Blue when the card is hovered */}
-  <h3 class="mt-3 mb-1 text-xl group-hover:text-police-blue">{name}</h3>
+  <h3
+    transition:name={`format-name-${format.id}`}
+    class="mt-3 mb-1 text-xl group-hover:text-police-blue"
+  >
+    {name}
+  </h3>
 
   {/* Size in Geist Mono so the digits line up */}
-  <p class="mb-2 font-mono text-2xl">{sizeLabel}</p>
+  <p
+    transition:name={`format-size-${format.id}`}
+    class="mb-2 font-mono text-2xl"
+  >
+    {sizeLabel}
+  </p>
 
   <p class="mb-0 text-sm">{placement}</p>
 </a>

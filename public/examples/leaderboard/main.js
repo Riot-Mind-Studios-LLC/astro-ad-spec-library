@@ -3,7 +3,6 @@ QUVIVIQ ISI Update 00431 Q4
 Adrian Velazquez
 Creative Developer
 2024
-Email: adrian.velazquez@merkleyandpartners.com
 For: QUVIVIQ
 */
 
@@ -495,13 +494,3 @@ machine.main = function() {
 
   }); // preloadImages()
 }; // main()
-
-/* Debugger
-=============================================================== */
-// var local_host = "http://localhost:8080",
-//     local_file = "file://",
-//     staging_server = "http://work.merkleyandpartners.com/";
-
-// if (window.location.origin == local_host || window.location.origin == local_file){
-//     machine.include(["../deBug.js"]);
-// }

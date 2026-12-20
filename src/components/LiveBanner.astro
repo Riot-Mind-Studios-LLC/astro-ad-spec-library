@@ -63,19 +63,24 @@ const isWiderThanPhone = width > 340;
 </div>
 
 <script>
-  // REPLAY — find every replay button on the page and wire it to its own banner
-  const replayButtons = document.querySelectorAll<HTMLButtonElement>(
-    "[data-replay-button]",
-  );
+  // With ClientRouter, this script runs only once — not on each page visit.
+  // astro:page-load fires on the first load AND after every navigation,
+  // so the replay buttons get wired up on whichever page you land on.
+  document.addEventListener("astro:page-load", () => {
+    // REPLAY — find every replay button on the page and wire it to its own banner
+    const replayButtons = document.querySelectorAll<HTMLButtonElement>(
+      "[data-replay-button]",
+    );
 
-  replayButtons.forEach((replayButton) => {
-    replayButton.addEventListener("click", () => {
-      // Walk up to this banner's wrapper, then down to its iframe
-      const bannerFrame = replayButton
-        .closest("[data-live-banner]")
-        ?.querySelector("iframe");
-      // Reload the page inside the iframe: the banner restarts from frame one
-      bannerFrame?.contentWindow?.location.reload();
+    replayButtons.forEach((replayButton) => {
+      replayButton.addEventListener("click", () => {
+        // Walk up to this banner's wrapper, then down to its iframe
+        const bannerFrame = replayButton
+          .closest("[data-live-banner]")
+          ?.querySelector("iframe");
+        // Reload the page inside the iframe: the banner restarts from frame one
+        bannerFrame?.contentWindow?.location.reload();
+      });
     });
   });
 </script>

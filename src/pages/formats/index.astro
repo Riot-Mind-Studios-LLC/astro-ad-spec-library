@@ -6,6 +6,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import FormatCard from "@/components/FormatCard.astro";
 import CategoryFilter from "@/components/CategoryFilter.astro";
 import { sortFormatsByName } from "@/lib/formats";
+import PageHero from "@/components/PageHero.astro";
+import formatsHero from "@/assets/heroes/formats-hero.jpg";
 // getCollection loads every entry in a collection
 import { getCollection } from "astro:content";
 
@@ -19,11 +21,13 @@ const sortedFormats = sortFormatsByName(allFormats);
   title="Formats"
   description="Every ad format in the library, with specs, live examples, and QA checklists."
 >
-  <h1>Ad Formats</h1>
-  <p>
-    Pick a format to see its specs, a live example at real size, and its QA
-    checklist.
-  </p>
+  {/* HERO — full-width image with the title and intro */}
+  <PageHero
+    slot="hero"
+    image={formatsHero}
+    title="Ad Formats"
+    intro="Pick a format to see its specs, a live example at real size, and its QA checklist."
+  />
 
   {/* Filter tabs, with All marked active */}
   <CategoryFilter activeTab="all" />

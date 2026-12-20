@@ -10,6 +10,7 @@ import PlacementWireframe from "@/components/PlacementWireframe.astro";
 import LiveBanner from "@/components/LiveBanner.astro";
 import Checklist from "@/components/Checklist.astro";
 import FormatCard from "@/components/FormatCard.astro";
+import CategoryTag from "@/components/CategoryTag.astro";
 import { withBase } from "@/lib/url";
 // getCollection loads all entries; render turns an entry's Markdown body into a component
 import { getCollection, render, getEntries } from "astro:content";
@@ -52,17 +53,26 @@ const sizeLabel = `${width} × ${height}`;
 
   {/* PAGE HEADER — tag, name, then the size in large mono numerals */}
   <header class="mt-6 mb-10">
-    <span class="inline-block rounded bg-cool-white px-2 py-0.5 text-xs font-medium">
-      {category}
-    </span>
-    <h1 class="mt-3 mb-2">{name}</h1>
-    <p class="mb-0 font-mono text-5xl md:text-6xl">{sizeLabel}</p>
+    <CategoryTag category={category} />
+    <h1 transition:name={`format-name-${format.id}`} class="mt-3 mb-2">
+      {name}
+    </h1>
+    <p
+      transition:name={`format-size-${format.id}`}
+      class="mb-0 font-mono text-5xl md:text-6xl"
+    >
+      {sizeLabel}
+    </p>
   </header>
 
   {/* LIVE EXAMPLE — only shown when the entry has an example folder */}
   {format.data.example && (
     <section class="mb-10">
-      <h2>Live example</h2>
+      <h2 class="flex items-center gap-3">
+        {/* Siren Red "live" dot — pulses only if the visitor hasn't turned on reduced motion */}
+        <span aria-hidden="true" class="inline-block h-3 w-3 rounded-full bg-siren-red motion-safe:animate-pulse"></span>
+        Live example
+      </h2>
       <LiveBanner format={format} />
     </section>
   )}

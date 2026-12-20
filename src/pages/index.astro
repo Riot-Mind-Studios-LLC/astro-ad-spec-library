@@ -1,38 +1,85 @@
 ---
-// src: https://www.youtube.com/watch?v=czkchGvRS0M&t=15s
+// =============================================================================
+// / — home: hero, featured formats, what's on each format page
+// =============================================================================
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import FormatCard from "@/components/FormatCard.astro";
+import { getCollection } from "astro:content";
+import { withBase } from "@/lib/url";
+import { sortFormatsByName } from "@/lib/formats";
+import PageHero from "@/components/PageHero.astro";
+import homeHero from "@/assets/heroes/home-hero.jpg";
+
+// Only formats marked featured: true in their .md file, A→Z
+const featuredFormats = sortFormatsByName(
+  await getCollection("formats", (format) => format.data.featured),
+);
+
+// BUTTON STYLES — links styled as buttons (they navigate, so they stay <a>, not <button>)
+const primaryButtonClass =
+  "inline-block rounded bg-police-blue px-5 py-2.5 font-medium text-white hover:bg-street-blue hover:no-underline";
+const secondaryButtonClass =
+  "inline-block rounded bg-cool-white px-5 py-2.5 font-medium text-street-blue hover:bg-police-blue hover:text-white hover:no-underline";
 ---
 
-<BaseLayout title="Home" description="A short summary of this page.">
-  <h1>Home</h1>
-  <p>
-    Lorem ipsum dolor sit amet consectetur adipiscing elit fugiat, sed nostrud.
-    Anim nostrud nulla culpa aliqua accusamus. Nisi ea sint dolore at et. Nisi
-    minim ea est non, ipsum at at elit duis nisi adipiscing. Sed sunt aute
-    accusamus culpa veniam. Reprehenderit velit sed deserunt consectetur eos.
-    Irure eiusmod iusto accusamus fugiat ullamco amet. Qui labore tempor
-    consequat vero culpa pariatur, mollit at at adipiscing reprehenderit. Ex eos
-    lorem duis nulla sunt. Magna minim dolore sit accusamus duis, elit sint ex
-    esse enim magna elit. Ullamco ad ad odio, accusamus enim iusto in eos mollit
-    anim nostrud. Irure voluptate non mollit odio adipiscing quis ut minim. Duis
-    do consequat eiusmod id aliquip. Est est aliqua amet exercitation excepteur
-    amet consequat occaecat dignissimos, cillum commodo amet. Velit tempor
-    exercitation sed in culpa culpa accusamus. Non eos velit irure excepteur
-    culpa adipiscing exercitation iusto.
-  </p>
-  <p>
-    Lorem ipsum dolor sit amet consectetur adipiscing elit fugiat, sed nostrud.
-    Anim nostrud nulla culpa aliqua accusamus. Nisi ea sint dolore at et. Nisi
-    minim ea est non, ipsum at at elit duis nisi adipiscing. Sed sunt aute
-    accusamus culpa veniam. Reprehenderit velit sed deserunt consectetur eos.
-    Irure eiusmod iusto accusamus fugiat ullamco amet. Qui labore tempor
-    consequat vero culpa pariatur, mollit at at adipiscing reprehenderit. Ex eos
-    lorem duis nulla sunt. Magna minim dolore sit accusamus duis, elit sint ex
-    esse enim magna elit. Ullamco ad ad odio, accusamus enim iusto in eos mollit
-    anim nostrud. Irure voluptate non mollit odio adipiscing quis ut minim. Duis
-    do consequat eiusmod id aliquip. Est est aliqua amet exercitation excepteur
-    amet consequat occaecat dignissimos, cillum commodo amet. Velit tempor
-    exercitation sed in culpa culpa accusamus. Non eos velit irure excepteur
-    culpa adipiscing exercitation iusto.
-  </p>
+<BaseLayout
+  title="Home"
+  description="Specs, live examples, and QA checklists for standard digital ad formats."
+>
+  {/* HERO — full-width image; title, intro, and buttons sit on top */}
+  <PageHero
+    slot="hero"
+    image={homeHero}
+    title="Ad Format Spec Library"
+    intro="Specs, live examples at real size, and QA checklists for standard digital ad formats — built by a creative developer who has shipped them for 11+ years."
+  >
+    {/* Buttons stack on phones, sit side by side from sm (640px) */}
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a href={withBase("/formats")} class={primaryButtonClass}>Browse formats</a>
+      <a href={withBase("/checklist")} class={secondaryButtonClass}>Master QA checklist</a>
+    </div>
+  </PageHero>
+
+  {/* FEATURED FORMATS — same cards and grid as /formats */}
+  <section class="mb-16">
+    <h2>Featured formats</h2>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {featuredFormats.map((format) => (
+        <li>
+          <FormatCard format={format} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* WHAT'S ON EACH PAGE — four short blocks on a Cool White panel */}
+  <section class="mb-10 rounded-lg bg-cool-white p-6 md:p-8">
+    <h2>On every format page</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="text-lg md:text-lg">Specs</h3>
+        <p class="mb-0 text-sm">
+          Size, placement, load limits, and animation length.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg md:text-lg">Live example</h3>
+        <p class="mb-0 text-sm">
+          A real banner running at its real size, with replay.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg md:text-lg">Where it runs</h3>
+        <p class="mb-0 text-sm">
+          A page wireframe showing where the format sits.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg md:text-lg">QA checklist</h3>
+        <p class="mb-0 text-sm">
+          Format-specific checks to run before delivery.
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

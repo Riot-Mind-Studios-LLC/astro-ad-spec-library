@@ -1,0 +1,24 @@
+---
+// =============================================================================
+// CATEGORYTAG.ASTRO — small colored label for a format's category
+// =============================================================================
+// Colors come from categoryList in src/lib/categories.ts.
+
+import { getCategoryTagClass } from "@/lib/categories";
+
+interface Props {
+  category: string;
+}
+
+const { category } = Astro.props;
+const tagClass = getCategoryTagClass(category);
+---
+
+<span
+  class:list={[
+    "inline-block rounded px-2 py-0.5 text-xs font-medium",
+    tagClass,
+  ]}
+>
+  {category}
+</span>

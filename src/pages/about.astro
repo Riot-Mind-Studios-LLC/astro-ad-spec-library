@@ -1,22 +1,87 @@
 ---
+// =============================================================================
+// /ABOUT — why this exists, my banner background, how it's built, portfolio link
+// =============================================================================
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+// External links — full URLs, so no withBase()
+const portfolioUrl =
+  "https://riot-mind-studios-llc.github.io/creative-dev-portfolio/";
+const repoUrl =
+  "https://github.com/Riot-Mind-Studios-LLC/astro-ad-spec-library";
+
+// BUTTON STYLES — same as the home page hero
+const primaryButtonClass =
+  "inline-block rounded bg-police-blue px-5 py-2.5 font-medium text-white hover:bg-street-blue hover:no-underline";
+const secondaryButtonClass =
+  "inline-block rounded bg-cool-white px-5 py-2.5 font-medium text-street-blue hover:bg-police-blue hover:text-white hover:no-underline";
 ---
 
-<BaseLayout title="About" description="A short summary of this page.">
-  <h1>About</h1>
-  <p>
-    Lorem ipsum dolor sit amet consectetur adipiscing elit fugiat, sed nostrud.
-    Anim nostrud nulla culpa aliqua accusamus. Nisi ea sint dolore at et. Nisi
-    minim ea est non, ipsum at at elit duis nisi adipiscing. Sed sunt aute
-    accusamus culpa veniam. Reprehenderit velit sed deserunt consectetur eos.
-    Irure eiusmod iusto accusamus fugiat ullamco amet. Qui labore tempor
-    consequat vero culpa pariatur, mollit at at adipiscing reprehenderit. Ex eos
-    lorem duis nulla sunt. Magna minim dolore sit accusamus duis, elit sint ex
-    esse enim magna elit. Ullamco ad ad odio, accusamus enim iusto in eos mollit
-    anim nostrud. Irure voluptate non mollit odio adipiscing quis ut minim. Duis
-    do consequat eiusmod id aliquip. Est est aliqua amet exercitation excepteur
-    amet consequat occaecat dignissimos, cillum commodo amet. Velit tempor
-    exercitation sed in culpa culpa accusamus. Non eos velit irure excepteur
-    culpa adipiscing exercitation iusto.
-  </p>
+<BaseLayout
+  title="About"
+  description="Why I built the Ad Format Spec Library, and the banner work behind it."
+>
+  {/* max-w-2xl keeps lines short enough to read comfortably */}
+  <div class="max-w-2xl">
+    <h1>About</h1>
+
+    {/* WHY */}
+    <section class="mb-10">
+      <h2>Why I built this</h2>
+      <p>
+        Every banner job starts with the same questions: what size, how heavy,
+        how long it can animate, and where it will run. This library answers
+        them in one place, with a working example for each format.
+      </p>
+    </section>
+
+    {/* BACKGROUND */}
+    <section class="mb-10">
+      <h2>My background</h2>
+      <p>
+        I'm Adrian Velazquez, a Creative Developer with 11+ years hand-coding
+        animated HTML5 ad banners. I build them on machine.js, my own GSAP
+        framework, and have shipped campaigns at Droga5, Bannerboy, Merkley +
+        Partners, and Omnicom Production, plus contract work for Elizabeth
+        Arden.
+      </p>
+      <p>
+        Brands include Mercedes-Benz, White Castle, Google, T-Mobile, Spotify,
+        and Starbucks. The live examples on this site are my own builds.
+      </p>
+    </section>
+
+    {/* HOW IT'S BUILT */}
+    <section class="mb-10">
+      <h2>How it's built</h2>
+      <p>
+        A static site built with Astro 7, TypeScript, and Tailwind CSS. Each
+        format is a Markdown file in a content collection, checked against a
+        schema at build time. Format pages, category pages, and filter tabs are
+        all generated from that data, and the live banners run in iframes at
+        their real size.
+      </p>
+    </section>
+
+    {/* LINKS — external, so they open in a new tab */}
+    {/* rel="noopener" stops the new tab from reaching back into this page */}
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a
+        href={portfolioUrl}
+        target="_blank"
+        rel="noopener"
+        class={primaryButtonClass}
+      >
+        View my portfolio
+      </a>
+      <a
+        href={repoUrl}
+        target="_blank"
+        rel="noopener"
+        class={secondaryButtonClass}
+      >
+        Source on GitHub
+      </a>
+    </div>
+  </div>
 </BaseLayout>

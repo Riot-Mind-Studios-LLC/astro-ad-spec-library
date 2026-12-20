@@ -1,0 +1,49 @@
+---
+// =============================================================================
+// PAGEHERO.ASTRO — full-width billboard image with the page title and intro over it
+// =============================================================================
+// Pages use it in BaseLayout's "hero" slot:  <PageHero slot="hero" image={...} title="..." intro="..." />
+// Anything placed between the tags (e.g. buttons) shows under the intro.
+
+// Picture = optimized <picture> element: AVIF + WebP in several widths, plus a JPG fallback
+import { Picture } from "astro:assets";
+// Type for an imported image file (width, height, src…)
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: ImageMetadata;
+  title: string;
+  intro: string;
+}
+
+const { image, title, intro } = Astro.props;
+---
+
+{/* relative + isolate: the image and overlay stack behind the text inside this section only */}
+<section class="relative isolate overflow-hidden bg-street-blue">
+  {/* IMAGE — fills the section; object-cover crops it to fit instead of stretching */}
+  {/* alt="" = decorative: the title and intro on top carry the meaning */}
+  <Picture
+    src={image}
+    alt=""
+    formats={["avif", "webp"]}
+    layout="full-width"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-10 h-full w-full object-cover"
+  />
+
+  {/* OVERLAY — phones: even 75% Street Blue tint; md and up: fade, darkest behind the text on the left */}
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-street-blue/75 md:bg-transparent md:bg-linear-to-r md:from-street-blue/90 md:via-street-blue/60 md:to-street-blue/20"
+  ></div>
+
+  {/* TEXT — same max width as <main>, so it lines up with the content below */}
+  <div class="mx-auto flex min-h-[320px] max-w-5xl flex-col justify-center px-4 py-12 text-white md:min-h-[440px]">
+    <h1 class="text-4xl md:text-6xl">{title}</h1>
+    <p class="max-w-2xl text-lg text-cool-white">{intro}</p>
+    {/* Optional extras from the page, like buttons */}
+    <slot />
+  </div>
+</section>

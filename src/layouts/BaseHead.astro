@@ -3,6 +3,9 @@
 // BASEHEAD.ASTRO — everything inside <head>, shared by every layout
 // =============================================================================
 import { siteData } from "@/data/siteData";
+// ClientRouter = smooth page-to-page transitions instead of full page reloads
+import { ClientRouter } from "astro:transitions";
+import { withBase } from "@/lib/url";
 
 // title is required: every page must name itself.
 // description is optional: falls back to siteData.description.
@@ -20,13 +23,14 @@ const { title, description = siteData.description } = Astro.props;
   <meta name="viewport" content="width=device-width" />
   <meta name="generator" content={Astro.generator} />
 
-  {/* favicons: add the files to public/, then uncomment */}
-  {/* <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> */}
-  {/* <link rel="icon" href="/favicon.ico" /> */}
+  {/* favicon — withBase, so the browser looks in /astro-ad-spec-library/, not the domain root */}
+  <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
 
   {/* sitemap: only after `npx astro add sitemap` + `site` in astro.config.mjs */}
   {/* <link rel="sitemap" href="/sitemap-index.xml" /> */}
 
   <meta name="description" content={description} />
   <title>{`${title} | ${siteData.name}`}</title>
+  {/* View transitions for every page that uses BaseHead */}
+  <ClientRouter />
 </head>

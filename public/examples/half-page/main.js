@@ -4,7 +4,6 @@ White Castle Phase 3 - Ever Crave
 Adrian Velazquez
 Creative Developer
 2024
-Email: adrian.velazquez@merkleyandpartners.com
 ------------------
 For: White Castle
 ------------------ */
@@ -199,15 +198,3 @@ machine.main = function() {
 
   }); // preloadImages()
 }; // main()
-
-/* DeBugger - uncomment for production
-=============================================================== */
-// var local_host = "http://localhost:8080",
-//     local_file = "file://",
-//     staging_server = "https://banners.merkleyandpartners.com/";
-
-// if (window.location.origin == local_host || window.location.origin == local_file){
-//     console.log("==========================================");
-//     console.log("INCLUDES: ");
-//     machine.include(["../deBug.min.js"]);
-// }

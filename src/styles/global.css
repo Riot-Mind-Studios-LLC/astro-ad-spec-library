@@ -24,7 +24,8 @@
    ============================================================================= */
 @layer base {
   body {
-    @apply bg-white text-street-blue font-sans leading-relaxed antialiased;
+    /* flex column + full screen height: lets <main> stretch so the footer always sits at the bottom */
+    @apply flex min-h-screen flex-col bg-white text-street-blue font-sans leading-relaxed antialiased;
   }
 
   /* Headings: start smaller on mobile, grow at the md breakpoint (768px) */
@@ -58,11 +59,13 @@
   }
 
   main {
-    @apply max-w-5xl mx-auto px-4 py-8;
+    /* flex-1 = take up all leftover height (pushes the footer down on short pages)
+       w-full = keep full width; in a flex column, mx-auto alone would shrink it to its content */
+    @apply w-full flex-1 max-w-5xl mx-auto px-4 py-8;
   }
 
-  /* Thin Cool White line separates the footer from the page */
+  /* Full-width Street Blue band; Footer.astro centers the content inside it */
   footer {
-    @apply max-w-5xl mx-auto px-4 py-6 text-center text-sm border-t border-cool-white;
+    @apply bg-street-blue text-cool-white text-sm;
   }
 }

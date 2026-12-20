@@ -28,6 +28,9 @@ type Props = HeadProps;
   <body>
     <Nav />
 
+    {/* HERO SLOT — full-width area between nav and main; pages fill it with slot="hero" (optional) */}
+    <slot name="hero" />
+
     {/* main content */}
     <main>
       <slot />
