@@ -61,7 +61,7 @@
   main {
     /* flex-1 = take up all leftover height (pushes the footer down on short pages)
        w-full = keep full width; in a flex column, mx-auto alone would shrink it to its content */
-    @apply w-full flex-1 max-w-5xl mx-auto px-4 py-8;
+    @apply w-full flex-1 max-w-6xl mx-auto px-4 py-8;
   }
 
   /* Full-width Street Blue band; Footer.astro centers the content inside it */
