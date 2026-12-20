@@ -31,12 +31,16 @@ const secondaryButtonClass =
     slot="hero"
     image={homeHero}
     title="Ad Format Spec Library"
-    intro="Specs, live examples at real size, and QA checklists for standard digital ad formats — built by a creative developer who has shipped them for 11+ years."
+    intro="Specs, live examples at real size, and QA checklists for standard digital ad formats."
   >
     {/* Buttons stack on phones, sit side by side from sm (640px) */}
     <div class="flex flex-col gap-3 sm:flex-row">
-      <a href={withBase("/formats")} class={primaryButtonClass}>Browse formats</a>
-      <a href={withBase("/checklist")} class={secondaryButtonClass}>Master QA checklist</a>
+      <a href={withBase("/formats")} class={primaryButtonClass}>
+        Browse formats
+      </a>
+      <a href={withBase("/checklist")} class={secondaryButtonClass}>
+        Master QA checklist
+      </a>
     </div>
   </PageHero>
 
